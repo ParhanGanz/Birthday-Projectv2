@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Parhan's Birthday</title>
+  <!-- CDN Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts untuk nuansa tulisan tangan & serif elegan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- html2canvas CDN untuk mengambil foto surat -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-letter {
+      font-family: 'Lora', serif;
+    }
+  </style>
+  <!-- Penyesuaian responsif bersama -->
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body
+  class="bg-gradient-to-br from-slate-950 via-[#0f131f] to-zinc-950 min-h-screen text-slate-100 relative overflow-x-hidden">
+
+  <!-- Aksen Cahaya Halus -->
+  <div class="pointer-events-none fixed -top-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-24 -right-24 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+
+  <!-- ================= SEKSI LOGIN ADMIN ================= -->
+  <div id="loginSection" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
+    <div
+      class="bg-[#131826] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-amber-500/25 relative overflow-hidden">
+
+      <!-- Garis Dekorasi Air Mail di Atas -->
+      <div
+        class="absolute top-0 left-0 right-0 h-1.5 bg-[repeating-linear-gradient(45deg,#f59e0b,#f59e0b_12px,transparent_12px,transparent_24px,#334155_24px,#334155_36px,transparent_36px,transparent_48px)] opacity-75">
+      </div>
+
+      <div class="text-center mb-6 pt-2">
+        <div
+          class="w-16 h-16 bg-amber-500/10 text-amber-400 border border-amber-400/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white">Admin Login</h2>
+        <p class="text-sm text-slate-400 mt-1">Masuk untuk mengelola arsip surat & ucapan Parhan</p>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="adminEmail">Email Admin</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+              <i class="fas fa-envelope text-xs"></i>
+            </span>
+            <input type="email" id="adminEmail" required placeholder="admin@example.com"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-950/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-1.5" for="adminPassword">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+              <i class="fas fa-lock text-xs"></i>
+            </span>
+            <input type="password" id="adminPassword" required placeholder="••••••••"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-950/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition text-sm">
+          </div>
+        </div>
+
+        <button type="submit" id="loginBtn"
+          class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-lg hover:from-amber-400 hover:to-yellow-400 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2">
+          <span>Masuk Dashboard</span>
+          <i class="fas fa-sign-in-alt text-xs"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-500 relative z-10 border-t border-slate-800/50 mt-8 w-full max-w-md">
+      <div class="flex flex-col items-center justify-center gap-1">
+        <p class="text-slate-400">
+          Dibuat dengan penuh ❤️ oleh <span class="font-handwriting text-amber-400 text-lg tracking-wide ml-1">Parhanzz</span>
+        </p>
+        <p class="text-[11px] text-slate-600">
+          &copy; 2026 Parhan's 18th Birthday Project. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= SEKSI DASHBOARD ADMIN ================= -->
+  <div id="dashboardSection" class="hidden min-h-screen flex flex-col relative z-10">
+    <!-- Navbar Admin -->
+    <header class="bg-[#131826]/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+          <span
+            class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-400/20 flex items-center justify-center">
+            <i class="fas fa-crown text-sm"></i>
+          </span>
+          <h1
+            class="font-extrabold text-base sm:text-xl truncate text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300">
+            Parhan Admin Panel
+          </h1>
+        </div>
+        <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
+          <span id="userEmailTag" class="text-xs sm:text-sm text-slate-400 hidden lg:inline-block max-w-[200px] truncate font-mono"></span>
+          <button onclick="handleLogout()" title="Logout" aria-label="Logout"
+            class="bg-slate-900 hover:bg-rose-950/40 text-rose-400 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-rose-900/40 flex items-center space-x-2">
+            <i class="fas fa-sign-out-alt"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+      <!-- Top Bar Controls (Search & Filter) -->
+      <div
+        class="bg-[#131826] p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-800 mb-6 flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center">
+        <!-- Search Bar -->
+        <div class="relative w-full sm:w-80">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+            <i class="fas fa-search text-xs"></i>
+          </span>
+          <input type="text" id="searchInput" oninput="filterWishes()" placeholder="Cari nama pengirim..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 text-sm transition">
+        </div>
+
+        <!-- Filter Dropdown: Status Baca & Izin Story/Privasi -->
+        <div class="flex flex-col md:flex-row md:items-center gap-3 w-full sm:w-auto">
+
+          <!-- Filter Status Baca -->
+          <div class="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-2">
+            <label for="filterStatus" class="text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap">Status:</label>
+            <select id="filterStatus" onchange="filterWishes()"
+              class="w-full md:w-auto px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/70 text-sm">
+              <option value="all">Semua Ucapan</option>
+              <option value="unread">Belum Dibaca 📌</option>
+              <option value="read">Sudah Dibaca ✨</option>
+            </select>
+          </div>
+
+          <!-- Filter Izin Story / Privasi -->
+          <div class="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-2">
+            <label for="filterStory" class="text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap">Izin:</label>
+            <select id="filterStory" onchange="filterWishes()"
+              class="w-full md:w-auto px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400/70 text-sm">
+              <option value="all">Semua Izin</option>
+              <option value="story">Siap Story 📸</option>
+              <option value="private">Privasi 🔒</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Wishes Table -->
+      <div class="bg-[#131826] rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-800 flex flex-wrap justify-between items-center gap-2 bg-slate-900/50">
+          <h3 class="font-extrabold text-slate-200 flex items-center gap-2">
+            <i class="fas fa-envelope-open-text text-amber-400"></i> Daftar Surat Masuk
+          </h3>
+          <span id="totalWishesBadge"
+            class="bg-amber-500/10 text-amber-300 border border-amber-400/20 text-xs font-bold px-3 py-1 rounded-full">Total:
+            0</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="responsive-table w-full text-left border-collapse text-sm">
+            <thead>
+              <tr
+                class="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-bold text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 sm:px-6">Waktu</th>
+                <th class="py-3.5 px-4 sm:px-6">Nama Pengirim</th>
+                <th class="py-3.5 px-4 sm:px-6">Isi Pesan</th>
+                <th class="py-3.5 px-4 sm:px-6">Status Izin</th>
+                <th class="py-3.5 px-4 sm:px-6 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="wishesTableBody" class="divide-y divide-slate-800/80 text-slate-300">
+              <!-- Content rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-500 relative z-10 border-t border-slate-800/50 mt-8">
+      <div class="flex flex-col items-center justify-center gap-1">
+        <p class="text-slate-400">
+          Dibuat dengan penuh ❤️ oleh <span class="font-handwriting text-amber-400 text-lg tracking-wide ml-1">Parhanzz</span>
+        </p>
+        <p class="text-[11px] text-slate-600">
+          &copy; 2026 Parhan's 18th Birthday Project. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL DETAIL UCAPAN (DENGAN LENCANA STATUS STORY) ================= -->
+  <div id="detailModal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-md">
+
+    <div class="min-h-full flex flex-col items-center justify-center gap-4 p-4 py-8">
+
+    <!-- Bagian yang akan difoto/capture (Bungkus area surat) -->
+    <div id="suratCaptureArea"
+      class="bg-[#131826] rounded-2xl p-5 sm:p-8 max-w-lg w-full shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-amber-500/30 relative transform transition-all overflow-hidden">
+
+      <!-- Garis Dekorasi Air Mail di Atas Surat -->
+      <div
+        class="absolute top-0 left-0 right-0 h-1.5 bg-[repeating-linear-gradient(45deg,#f59e0b,#f59e0b_12px,transparent_12px,transparent_24px,#334155_24px,#334155_36px,transparent_36px,transparent_48px)] opacity-75">
+      </div>
+
+      <!-- Tombol Tutup Silang (Hidden saat proses foto agar tidak ikut tertangkap) -->
+      <button onclick="closeDetailModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg z-10 w-8 h-8 rounded-full bg-slate-900/80 flex items-center justify-center border border-slate-700 transition">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- Header Surat: Sapaan, Nama & Lencana Status Izin Story -->
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-800 pb-4 mb-5 pt-2 pr-12 sm:pr-10">
+        <div class="min-w-0">
+          <span class="font-handwriting text-amber-400 text-2xl">Dear Parhan,</span>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs text-slate-400 shrink-0">Dari:</span>
+            <span id="detailSender" class="font-bold text-slate-100 text-sm break-anywhere">...</span>
+          </div>
+        </div>
+
+        <!-- Lencana Status Story (Dirender Dinamis via JS) -->
+        <div id="detailStoryBadge" class="self-start shrink-0"></div>
+      </div>
+
+      <!-- Waktu Surat Dibuat -->
+      <p id="detailTime" class="text-xs text-slate-400 font-letter italic mb-4 flex items-start gap-1.5 break-anywhere">
+        <i class="fas fa-clock text-amber-400/70 text-[10px] mt-1 shrink-0"></i> <span>...</span>
+      </p>
+
+      <!-- Isi Surat Bergaris (Gaya Tulis Tangan / Lined Paper) -->
+      <div
+        class="bg-slate-950/90 rounded-2xl p-4 sm:p-6 border border-slate-800 mb-6 max-h-64 overflow-y-auto shadow-inner"
+        style="background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(251, 191, 36, 0.08) 32px); line-height: 32px;">
+        <p id="detailMessage" class="text-slate-200 font-letter italic text-base whitespace-pre-line break-words"></p>
+      </div>
+
+      <!-- Tanda Tangan / Penutup Surat -->
+      <div
+        class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-letter italic">
+        <span>Arsip Resmi Buku Tamu Ulang Tahun</span>
+        <span class="text-amber-400/80 font-handwriting text-lg">Salam hangat</span>
+      </div>
+    </div>
+
+    <!-- Tombol Aksi di Luar Area Foto -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-lg pb-2">
+      <button onclick="downloadSuratImage()"
+        class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 px-5 rounded-xl text-sm shadow-lg border border-amber-500/30 transition flex items-center justify-center gap-2">
+        <i class="fas fa-camera text-amber-400"></i>
+        <span>Foto Surat ini</span>
+      </button>
+      <button onclick="closeDetailModal()"
+        class="bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-extrabold py-2.5 px-6 rounded-xl text-sm shadow-lg hover:from-amber-400 hover:to-yellow-400 transition flex items-center justify-center gap-2">
+        <span>Tutup</span>
+        <i class="fas fa-check text-xs"></i>
+      </button>
+    </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL KONFIRMASI HAPUS ================= -->
+  <div id="deleteModal"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="modal-viewport bg-[#131826] rounded-3xl p-5 sm:p-6 max-w-sm w-full text-center shadow-2xl border border-slate-800">
+      <div
+        class="w-16 h-16 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-white mb-2">Hapus Surat?</h3>
+      <p class="text-sm text-slate-400 mb-6">Tindakan ini tidak dapat dibatalkan. Surat akan dihapus permanen dari
+        database.</p>
+
+      <div class="flex space-x-3">
+        <button onclick="closeDeleteModal()"
+          class="w-1/2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold py-2.5 rounded-xl text-sm border border-slate-700 transition">
+          Batal
+        </button>
+        <button id="confirmDeleteBtn" onclick="executeDelete()"
+          class="w-1/2 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/admin.js"></script>
+
+</body>
+
+</html>

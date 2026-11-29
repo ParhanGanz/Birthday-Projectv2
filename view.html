@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ucapan Saya - Parhan Ke-18</title>
+  <!-- CDN Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts untuk nuansa tulisan tangan & serif elegan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Utilitas 3D Flip Card -->
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+    .font-letter {
+      font-family: 'Lora', serif;
+    }
+    .perspective { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    
+    /* Garis-garis tipis kertas surat */
+    .lined-paper {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(251, 191, 36, 0.1) 32px
+      );
+      line-height: 32px;
+    }
+  </style>
+  <!-- Penyesuaian responsif bersama -->
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-[#0f131f] to-zinc-950 min-h-screen flex flex-col justify-between relative overflow-x-hidden text-slate-100">
+
+  <!-- Dekorasi Cahaya Latar Lembut -->
+  <div class="pointer-events-none fixed -top-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-24 -right-24 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+
+  <!-- Tombol Audio Float -->
+  <button
+    onclick="toggleMusic('musicBtn', 'musicIcon', 'musicLabel')"
+    id="musicBtn"
+    title="Putar atau jeda musik latar"
+    class="fixed top-5 right-5 z-40 bg-slate-900/90 backdrop-blur px-3.5 py-2.5 rounded-full shadow-lg border border-slate-700/80 hover:border-amber-400/60 hover:scale-105 active:scale-95 transition flex items-center space-x-2"
+  >
+    <i id="musicIcon" class="fas fa-volume-mute text-slate-400 text-lg"></i>
+    <span id="musicLabel" class="text-xs font-semibold text-slate-300 hidden sm:inline">Musik</span>
+  </button>
+
+  <!-- Konten Utama -->
+  <main class="container mx-auto px-4 py-10 sm:py-12 flex-grow flex flex-col items-center justify-center relative z-10">
+    <div class="text-center mb-8 max-w-md">
+      <div class="inline-flex items-center gap-2 bg-slate-900/90 backdrop-blur px-3.5 py-1 rounded-full border border-slate-800 text-xs font-semibold text-amber-300 mb-3 shadow-sm">
+        <i class="fas fa-envelope-open-text text-amber-400"></i>
+        <span>Arsip Surat Anda</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold inline-flex items-center justify-center gap-2.5 text-center px-2">
+  <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 break-words">
+    Surat untuk Parhan
+  </span>
+  <i class="fas fa-envelope text-amber-400 text-2xl sm:text-3xl" aria-hidden="true"></i>
+</h1>
+      <p class="text-slate-400 text-sm mt-1.5">
+        Ketuk atau klik kartu di bawah untuk membalik lembar surat dan melihat pesannya!
+      </p>
+    </div>
+
+    <!-- Container Card 3D Flip -->
+    <div class="w-full max-w-lg h-[410px] perspective cursor-pointer select-none" onclick="flipCard()">
+      <div id="cardInner" class="w-full h-full relative transform-style-3d transition-transform duration-700 shadow-[0_20px_50px_rgba(0,0,0,0.6)] rounded-2xl">
+
+        <!-- Sisi Depan Kartu (Isi Surat) -->
+        <div class="absolute inset-0 bg-[#131826] rounded-2xl p-6 sm:p-8 border border-amber-500/20 backface-hidden flex flex-col justify-between overflow-hidden">
+          
+          <!-- Garis Dekorasi Air Mail di Atas -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[repeating-linear-gradient(45deg,#f59e0b,#f59e0b_12px,transparent_12px,transparent_24px,#334155_24px,#334155_36px,transparent_36px,transparent_48px)] opacity-75"></div>
+
+          <!-- Pita Sudut -->
+          <div class="absolute top-0 right-0 transform translate-x-5 -translate-y-4 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-[11px] px-9 py-2 rotate-45 font-extrabold tracking-wider shadow">
+            18TH SPECIAL
+          </div>
+
+          <div class="pr-8 pt-8 sm:pt-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+              <div class="flex flex-1 items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-400/20 flex items-center justify-center shrink-0 text-sm">
+                  <i class="fas fa-feather-alt"></i>
+                </span>
+                <span class="font-handwriting font-bold text-amber-300 text-xl truncate" id="cardSender">Dari: ...</span>
+              </div>
+              <i class="fas fa-quote-right text-amber-500/30 text-xl shrink-0 hidden sm:block"></i>
+            </div>
+
+            <!-- Pesan Surat Bergaris -->
+            <div class="lined-paper font-letter text-slate-200 text-sm sm:text-base italic overflow-y-auto max-h-36 pr-2 whitespace-pre-line break-words">
+              <p id="cardMessage">Mengambil ucapan terakhirmu...</p>
+            </div>
+          </div>
+
+          <!-- Bagian Bawah Surat: Tanggal & Indikator Status Post Story -->
+          <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+            <span id="cardDate" class="truncate font-letter italic"></span>
+            
+            <!-- Elemen Indikator Status Izin Post (Akan dirender dinamis via JS view.js) -->
+            <div id="cardStoryBadge" class="shrink-0">
+              <!-- Badge dinamis dirender oleh js/view.js -->
+            </div>
+          </div>
+
+          <!-- Tombol Panduan Balik Kartu -->
+          <div class="pt-2 text-center border-t border-slate-800/60 text-[11px] text-amber-300 font-semibold flex items-center justify-center gap-1.5">
+            <i class="fas fa-sync-alt text-[10px]"></i>
+            <span>Ketuk untuk membalik kartu</span>
+          </div>
+        </div>
+
+        <!-- Sisi Belakang Kartu (Segel / Ucapan Terima Kasih) -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-[#131826] to-slate-950 text-slate-100 rounded-2xl p-6 sm:p-8 border border-amber-500/30 backface-hidden rotate-y-180 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden">
+          
+          <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-3xl mb-3 shadow">
+            👑
+          </div>
+          <span class="text-[10px] uppercase tracking-widest font-extrabold bg-amber-500/10 text-amber-300 border border-amber-400/20 px-3 py-1 rounded-full mb-2">
+            Parhan Ke-18 Edition
+          </span>
+          <h3 class="text-2xl font-extrabold text-white mb-2">Terima Kasih!</h3>
+          <p class="text-sm text-slate-400 max-w-xs leading-relaxed mb-6 font-letter">
+            Semoga doa dan ucapan baikmu membawa kebahagiaan serta keberkahan juga untukmu!
+          </p>
+          <span class="inline-flex items-center gap-1.5 text-xs bg-slate-800 text-amber-300 border border-slate-700 px-3.5 py-2 rounded-xl">
+            <i class="fas fa-hand-pointer"></i>
+            <span>Ketuk lagi untuk kembali membaca surat</span>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Navigasi Aksi -->
+    <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 w-full max-w-xs sm:max-w-none px-2">
+      <a
+        href="index.html"
+        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-sm px-5 py-2.5 rounded-xl shadow border border-slate-800 transition"
+      >
+        <i class="fas fa-arrow-left text-xs"></i>
+        <span>Kembali ke Lembar Surat</span>
+      </a>
+      <button
+        type="button"
+        onclick="flipCard()"
+        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow transition"
+      >
+        <i class="fas fa-rotate text-xs"></i>
+        <span>Putar Surat</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer Ringkas -->
+  <footer class="text-center py-6 text-xs text-slate-500 relative z-10 border-t border-slate-800/50 mt-8">
+    <div class="flex flex-col items-center justify-center gap-1">
+      <p class="text-slate-400">
+        Dibuat dengan penuh ❤️ oleh <span class="font-handwriting text-amber-400 text-lg tracking-wide ml-1">Parhanzz</span>
+      </p>
+      <p class="text-[11px] text-slate-600">
+        &copy; 2026 Parhan's 18th Birthday Project. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/view.js"></script>
+
+</body>
+</html>

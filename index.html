@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun Parhan Ke-18!</title>
+  <!-- CDN Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts untuk nuansa tulisan tangan & serif elegan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+    .font-letter {
+      font-family: 'Lora', serif;
+    }
+    /* Efek kertas surat bergaris halus */
+    .lined-paper {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(251, 191, 36, 0.12) 32px
+      );
+      line-height: 32px;
+      background-attachment: local;
+    }
+    /* Efek border prangko bergerigi */
+    .postage-stamp {
+      background-image: radial-gradient(circle at 0 50%, transparent 3px, #1e293b 3.5px),
+                        radial-gradient(circle at 100% 50%, transparent 3px, #1e293b 3.5px);
+      background-size: 100% 10px;
+    }
+  </style>
+  <!-- Penyesuaian responsif bersama -->
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-[#0f131f] to-zinc-950 min-h-screen flex flex-col justify-between relative overflow-x-hidden text-slate-100">
+
+  <!-- Pre-Loader Tirai Amplop: Santai & Halus (Dipindah ke dalam body) -->
+  <div id="pageLoader" class="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-slate-950 px-6 transition-opacity duration-700 ease-in-out opacity-100">
+    <div class="relative flex items-center justify-center mb-5">
+      <span class="absolute w-24 h-24 rounded-full bg-amber-400/10 animate-ping [animation-duration:2s]"></span>
+      <span class="relative w-20 h-20 rounded-2xl bg-slate-900 border border-amber-400/35 shadow-[0_0_30px_rgba(251,191,36,0.18)] flex items-center justify-center">
+        <i id="loaderEnvelopeIcon" class="fas fa-envelope text-3xl text-amber-400 animate-pulse [animation-duration:2.2s] transition-all duration-500 ease-out"></i>
+      </span>
+      <span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center shadow">
+        <i class="fas fa-sparkles"></i>
+      </span>
+    </div>
+
+    <p id="loaderStatusText" class="text-sm font-medium text-amber-200/90 tracking-wide transition-opacity duration-500">
+      Membuka segel surat...
+    </p>
+    <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 mt-1.5">
+      Parhan's 18th
+    </p>
+  </div>
+
+  <!-- Aksen Cahaya Halus -->
+  <div class="pointer-events-none fixed -top-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-24 -right-24 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+
+  <!-- Tombol Audio Float -->
+  <button
+    onclick="toggleMusic('musicBtn', 'musicIcon', 'musicLabel')"
+    id="musicBtn"
+    title="Putar atau jeda musik latar"
+    class="fixed top-5 right-5 z-40 bg-slate-900/90 backdrop-blur px-3.5 py-2.5 rounded-full shadow-lg border border-slate-700/80 hover:border-amber-400/60 hover:scale-105 active:scale-95 transition flex items-center space-x-2"
+  >
+    <i id="musicIcon" class="fas fa-volume-mute text-slate-400 text-lg"></i>
+    <span id="musicLabel" class="text-xs font-semibold text-slate-300 hidden sm:inline">Musik</span>
+  </button>
+
+  <!-- Modal Sapaan Awal -->
+  <div id="welcomeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div id="welcomeCard" class="modal-viewport bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl border border-amber-400/30 transform transition-all duration-500 scale-100 relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 bg-amber-500/10 text-amber-300 border border-amber-400/30 text-xs font-bold px-3 py-1 rounded-full mb-4">
+        <i class="fas fa-crown"></i>
+        <span>LEVEL 18 UNLOCKED</span>
+      </div>
+      <div class="text-5xl mb-3 animate-bounce">✉️</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Kirim Surat untuk Parhan!</h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+        Tulis ucapan, cerita seru, dan doa terbaikmu di lembar surat khusus ulang tahun ke-18 Parhan.
+      </p>
+      <button
+        onclick="closeWelcomeModal()"
+        class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl shadow-lg hover:from-amber-400 hover:to-yellow-400 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2"
+      >
+        <span>Buka Kertas Surat</span>
+        <i class="fas fa-envelope-open-text"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Konten Utama: Lembar Surat -->
+  <main class="container mx-auto px-4 py-10 sm:py-12 flex-grow flex items-center justify-center relative z-10">
+    <div class="w-full max-w-xl">
+      <!-- Judul Berjalan -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 bg-slate-900/90 backdrop-blur px-3.5 py-1 rounded-full border border-slate-800 text-xs font-semibold text-amber-300 mb-3 shadow-sm">
+          <i class="fas fa-feather-pointed text-amber-400"></i>
+          <span>Birthday Letter Edition</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 min-h-[2.75rem] flex items-center justify-center px-2 break-words text-center leading-tight">
+          <span id="typingTitle"></span><span class="animate-pulse text-amber-400 ml-0.5">|</span>
+        </h1>
+        <p class="text-slate-400 text-sm mt-1">Tulis pesanmu layaknya surat pribadi yang bakal dikenang Parhan.</p>
+      </div>
+
+      <!-- Wrapper Tumpukan Kertas -->
+      <div class="relative">
+        <div class="hidden sm:block absolute inset-0 bg-slate-800/40 rounded-2xl transform -rotate-1 scale-[1.01] border border-slate-700/40 pointer-events-none"></div>
+
+        <!-- Lembar Surat Utama -->
+        <div class="bg-[#131826] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-amber-500/20 p-6 sm:p-10 relative overflow-hidden">
+          
+          <!-- Garis Dekorasi Air Mail di Atas -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[repeating-linear-gradient(45deg,#f59e0b,#f59e0b_12px,transparent_12px,transparent_24px,#334155_24px,#334155_36px,transparent_36px,transparent_48px)] opacity-75"></div>
+
+          <!-- Header Surat: Tanggal & Prangko -->
+          <div class="flex items-start justify-between border-b border-slate-800/90 pb-5 mb-6 pt-1">
+            <div>
+              <span id="quotaBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-400/25 px-3 py-1 rounded-full">
+                <i class="fas fa-stamp text-[10px]"></i> Kuota Surat: 2/2
+              </span>
+              <p class="text-xs text-slate-400 mt-2.5 font-letter italic">
+                Edisi Spesial Ulang Tahun Ke-18
+              </p>
+            </div>
+
+            <!-- Prangko Estetik -->
+            <div class="postage-stamp p-1.5 border border-dashed border-amber-400/50 rounded-md shadow-md transform rotate-3 select-none shrink-0">
+              <div class="bg-slate-900/95 border border-amber-400/30 px-3 py-2 text-center">
+                <div class="text-amber-400 text-sm mb-0.5"><i class="fas fa-crown"></i></div>
+                <div class="text-[10px] font-extrabold tracking-widest text-amber-200">PARHAN</div>
+                <div class="text-[9px] font-bold text-slate-400 tracking-wider">18TH • ID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert Info / Batas Kuota -->
+          <div id="formAlert" class="hidden mb-5 p-3.5 rounded-xl text-sm font-medium border flex items-start gap-2.5"></div>
+
+          <form id="wishForm" onsubmit="handleSendWish(event)" class="space-y-6">
+            
+            <!-- Sapaan Pembuka Surat -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="message" class="font-handwriting text-3xl text-amber-300 tracking-wide">
+                Dear Parhan,
+              </label>
+
+              <!-- Inspirasi Kalimat Cepat -->
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onclick="insertPrompt('Selamat ulang tahun ke-18, Parhan! Makin solid, makin sukses, dan segala rencana ke depannya dilancarin.')"
+                  class="text-[11px] bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-amber-300 border border-slate-700/80 px-2.5 py-1 rounded-full transition"
+                >
+                  <i class="fas fa-wand-magic-sparkles text-amber-400 mr-1"></i>Template Doa
+                </button>
+                <button
+                  type="button"
+                  onclick="insertPrompt('HBD Parhan! Tetap jadi orang yang asik dan solid. Semoga tahun ini banyak cerita seru dan rezeki lancar!')"
+                  class="text-[11px] bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-amber-300 border border-slate-700/80 px-2.5 py-1 rounded-full transition"
+                >
+                  <i class="fas fa-handshake text-amber-400 mr-1"></i>Teman Solid
+                </button>
+              </div>
+            </div>
+
+            <!-- Area Isi Surat Bergaris -->
+            <div class="relative">
+              <textarea
+                id="message"
+                rows="6"
+                maxlength="500"
+                required
+                oninput="updateCharCount()"
+                placeholder="Tuliskan doa, dan ucapan mu sini..."
+                class="w-full lined-paper font-letter bg-transparent text-slate-100 placeholder-slate-500/80 focus:outline-none text-[15px] resize-none border-0 p-0 focus:ring-0"
+              ></textarea>
+              <div class="flex justify-end mt-1">
+                <span id="charCount" class="text-[11px] text-slate-500 font-mono">0/500 karakter</span>
+              </div>
+            </div>
+
+            <!-- Penutup Surat & Tanda Tangan (Nama Pengirim) -->
+            <div class="pt-3 border-t border-slate-800/80 space-y-4">
+              <div class="w-full">
+                <label class="block font-letter italic text-slate-400 text-sm mb-1" for="name">
+                  Salam hangat dari,
+                </label>
+                <div class="relative flex items-center">
+                  <i class="fas fa-pen-nib text-amber-400/70 text-xs mr-2.5"></i>
+                  <input
+                    type="text"
+                    id="name"
+                    maxlength="80"
+                    required
+                    placeholder="Tulis namamu di sini..."
+                    class="w-full bg-transparent border-0 border-b border-dashed border-slate-600 focus:border-amber-400 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none font-handwriting text-2xl tracking-wide transition"
+                  >
+                </div>
+              </div>
+
+              <!-- Opsi Privasi / Izin Posting (Diletakkan rapi di dalam form) -->
+              <div>
+                <label class="flex items-start space-x-3 cursor-pointer select-none bg-slate-950/60 p-3 rounded-xl border border-slate-800 hover:border-amber-400/40 transition">
+                  <input 
+                    type="checkbox" 
+                    id="allowStory" 
+                    checked
+                    class="w-4 h-4 mt-0.5 shrink-0 rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-amber-400 focus:ring-offset-slate-950"
+                  >
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-200 block">Boleh diposting ke Story Instagram? 📸</span>
+                    <span class="text-slate-400">Centang jika pesannya boleh dibagikan. Hapus centang jika hanya untuk dibaca Parhan secara pribadi.</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Tombol Kirim Bergaya Segel Lilin -->
+              <button
+                type="submit"
+                id="submitBtn"
+                class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-extrabold py-3 px-6 rounded-xl shadow-lg shadow-amber-500/10 hover:from-amber-400 hover:to-yellow-400 active:scale-[0.98] transition duration-200 flex items-center justify-center gap-2"
+              >
+                <span>Kirim Surat</span>
+                <i class="fas fa-paper-plane text-xs"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Tautan Cepat Jika Sudah Pernah Mengirim -->
+          <div id="existingWishLink" class="hidden mt-6 pt-4 border-t border-slate-800/80 text-center">
+            <a href="view.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 transition">
+              <i class="fas fa-envelope-open text-amber-400"></i>
+              <span>Lihat arsip surat terakhirmu</span>
+              <i class="fas fa-chevron-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Ringkas & Personal -->
+<footer class="text-center py-6 text-xs text-slate-500 relative z-10 border-t border-slate-800/50 mt-8">
+  <div class="flex flex-col items-center justify-center gap-1">
+    <p class="text-slate-400">
+      Dibuat dengan penuh ❤️ oleh <span class="font-handwriting text-amber-400 text-lg tracking-wide ml-1">Parhanzz</span>
+    </p>
+    <p class="text-[11px] text-slate-600">
+      &copy; 2026 Parhan's 18th Birthday Project. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+  <!-- Modal Konfirmasi Terima Kasih -->
+  <div id="thankYouModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div id="thankYouCard" class="modal-viewport bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border border-amber-400/30 transform transition-all duration-300 scale-95">
+      <div class="text-5xl mb-3">📨</div>
+      <h3 class="text-2xl font-extrabold text-white mb-2">Surat Terkirim!</h3>
+      <p class="text-slate-400 text-sm leading-relaxed mb-6">
+        Makasih banyak atas doa dan ucapannya. Suratmu sudah tersegel rapi di kotak pos Parhan.
+      </p>
+      <a
+        href="view.html"
+        class="inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-extrabold py-3 px-6 rounded-2xl shadow-lg hover:from-amber-400 hover:to-yellow-400 transition duration-200"
+      >
+        <span>Lihat Surat Saya</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/user.js"></script>
+
+  <script>
+    (function () {
+      const loader = document.getElementById('pageLoader');
+      const icon = document.getElementById('loaderEnvelopeIcon');
+      const statusText = document.getElementById('loaderStatusText');
+      if (!loader) return;
+
+      const openSealAndHide = () => {
+        if (loader.dataset.hidden === 'true') return;
+        loader.dataset.hidden = 'true';
+
+        if (icon) {
+          icon.classList.remove('fa-envelope', 'animate-pulse', '[animation-duration:2.2s]');
+          icon.classList.add('fa-envelope-open', 'scale-110', 'text-amber-300');
+        }
+        if (statusText) {
+          statusText.textContent = 'Segel terbuka, menyiapkan sambutan...';
+        }
+
+        setTimeout(() => {
+          loader.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => {
+            loader.style.display = 'none';
+          }, 700);
+        }, 650);
+      };
+
+      window.addEventListener('load', () => setTimeout(openSealAndHide, 1150));
+      setTimeout(openSealAndHide, 2000);
+    })();
+  </script>
+</body>
+</html>

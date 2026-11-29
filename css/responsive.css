@@ -1,0 +1,105 @@
+/* ============================================================
+   Penyesuaian responsif bersama untuk semua halaman
+   ============================================================ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Cegah iOS Safari memperbesar halaman saat input difokuskan */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Pastikan teks panjang tanpa spasi tidak merusak layout */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Kartu/modal yang tetap bisa di-scroll di layar pendek (mis. HP landscape) */
+.modal-viewport {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ------------------------------------------------------------------
+   Tabel daftar surat admin: jadi kartu bertumpuk di layar < 1024px
+   ------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table,
+  .responsive-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table tr {
+    display: block;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+  }
+
+  .responsive-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .responsive-table td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.35rem 0 !important;
+    border: 0;
+    text-align: right;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    padding-top: 0.1rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    text-align: left;
+  }
+
+  .responsive-table td[data-label=""]::before,
+  .responsive-table td[colspan]::before {
+    display: none;
+  }
+
+  .responsive-table td[colspan] {
+    display: block;
+    padding: 1rem 0 !important;
+    text-align: center;
+  }
+
+  /* Isi pesan dibuat wrap dan rata kiri, bukan terpotong */
+  .responsive-table td.cell-message {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .responsive-table td.cell-message::before {
+    margin-bottom: 0.1rem;
+  }
+}
