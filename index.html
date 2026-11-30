@@ -50,7 +50,7 @@
 </head>
 <body class="bg-gradient-to-br from-slate-950 via-[#0f131f] to-zinc-950 min-h-screen flex flex-col justify-between relative overflow-x-hidden text-slate-100">
 
-  <!-- Pre-Loader Tirai Amplop: Santai & Halus -->
+  <!-- Pre-Loader Tirai Amplop: Santai & Halus (Dipindah ke dalam body) -->
   <div id="pageLoader" class="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-slate-950 px-6 transition-opacity duration-700 ease-in-out opacity-100">
     <div class="relative flex items-center justify-center mb-5">
       <span class="absolute w-24 h-24 rounded-full bg-amber-400/10 animate-ping [animation-duration:2s]"></span>
@@ -134,21 +134,13 @@
 
           <!-- Header Surat: Tanggal & Prangko -->
           <div class="flex items-start justify-between border-b border-slate-800/90 pb-5 mb-6 pt-1">
-            <div class="flex items-center gap-2">
+            <div>
               <span id="quotaBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-400/25 px-3 py-1 rounded-full">
                 <i class="fas fa-stamp text-[10px]"></i> Kuota Surat: 2/2
               </span>
-              
-              <!-- Tombol Informasi Kuota (Tooltip) -->
-              <div class="relative group cursor-pointer">
-                <span class="w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-[10px] flex items-center justify-center hover:bg-slate-700 transition">
-                  <i class="fas fa-info"></i>
-                </span>
-                <!-- Kotak Tooltip -->
-                <div class="absolute left-0 bottom-full mb-2 hidden group-hover:block w-48 bg-slate-900 text-slate-300 text-[11px] p-2.5 rounded-xl shadow-xl border border-amber-500/30 z-20 font-normal leading-snug text-center">
-                  Setiap pengirim dibatasi maksimal mengirimkan 2 ucapan.
-                </div>
-              </div>
+              <p class="text-xs text-slate-400 mt-2.5 font-letter italic">
+                Edisi Spesial Ulang Tahun Ke-18
+              </p>
             </div>
 
             <!-- Prangko Estetik -->
@@ -268,16 +260,16 @@
   </main>
 
   <!-- Footer Ringkas & Personal -->
-  <footer class="text-center py-6 text-xs text-slate-500 relative z-10 border-t border-slate-800/50 mt-8">
-    <div class="flex flex-col items-center justify-center gap-1">
-      <p class="text-slate-400">
-        Dibuat dengan penuh ❤️ oleh <span class="font-handwriting text-amber-400 text-lg tracking-wide ml-1">Parhanzz</span>
-      </p>
-      <p class="text-[11px] text-slate-600">
-        &copy; 2026 Parhan's 18th Birthday Project. All rights reserved.
-      </p>
-    </div>
-  </footer>
+<footer class="text-center py-6 text-xs text-slate-500 relative z-10 border-t border-slate-800/50 mt-8">
+  <div class="flex flex-col items-center justify-center gap-1">
+    <p class="text-slate-400">
+      Dibuat dengan penuh ❤️ oleh <span class="font-handwriting text-amber-400 text-lg tracking-wide ml-1">Parhanzz</span>
+    </p>
+    <p class="text-[11px] text-slate-600">
+      &copy; 2026 Parhan's 18th Birthday Project. All rights reserved.
+    </p>
+  </div>
+</footer>
 
   <!-- Modal Konfirmasi Terima Kasih -->
   <div id="thankYouModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
